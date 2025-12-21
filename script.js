@@ -30,6 +30,7 @@ let intervalID;
 startButtonTag.addEventListener("click", () => {
     clearInterval(intervalID);
     intervalID = setInterval(stopWatchFunc, 1000);
+    startButtonTag.disabled = true;
 });
 
 
@@ -41,6 +42,9 @@ pauseButtonTag.addEventListener("click", () => {
 
 //continue the stopwatch
 continueButtonTag.addEventListener("click", () => {
+    if (hours == 0 && minutes == 0 && seconds == 0){
+        return;
+    }
     intervalID = setInterval(stopWatchFunc,1000);
 })
 
@@ -50,5 +54,6 @@ resetButtonTag.addEventListener("click", () => {
     clearInterval(intervalID);
     seconds = 0, minutes = 0, hours = 0, ms=0;
     stopWatch.textContent = "00:00:00";
+    startButtonTag.disabled = false;
 })
 
